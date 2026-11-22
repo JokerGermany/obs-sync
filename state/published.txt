@@ -17,3 +17,4 @@ storytold/artcraft artcraft-v0.41.1 0.41.1-1obs1 2026-11-07
 tangency-labs/solidcraft v0.30.1 0.30.1-1obs1 2026-11-07
 rustdesk/rustdesk 1.5.1 1.5.1-1obs1 2026-11-09
 rustdesk/rustdesk 1.5.3 1.5.3-1obs1 2026-11-11
+SchildiChat/schildi-revenge v26.11.22 26.11.22-1obs1 2026-11-22
