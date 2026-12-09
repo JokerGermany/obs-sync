@@ -16,6 +16,7 @@
 #   SERIES        optional Ubuntu series suffix            (default: none)
 #   REV_SUFFIX    Debian revision suffix                    (default: obs1)
 #   INCLUDE_ORIG  1 = include orig tarball in upload        (default: 1)
+#   UPSTREAM_SUFFIX  appended to the upstream version (optional)
 #   WORKDIR       working directory                         (default: ./build)
 #   API_BASE      GitHub API                                (default: https://api.github.com)
 #   GH_TOKEN      optional, higher API rate limit
@@ -89,6 +90,8 @@ if [ -z "$PKG" ] || [ -z "$FULLVER" ]; then die "cannot read Package/Version fro
 [ "$ARCH" = "amd64" ] || die "expected Architecture amd64, got '$ARCH'"
 UPSTREAM="${FULLVER%-*}"; UREV="${FULLVER##*-}"
 if [ "$UPSTREAM" = "$FULLVER" ]; then UREV="1"; fi
+# Optional suffix, e.g. "+noble" for per-series upstream builds (distinct orig tarballs)
+UPSTREAM="${UPSTREAM}${UPSTREAM_SUFFIX:-}"
 SRCVER="${UPSTREAM}-${UREV}${REV_SUFFIX}${SERIES:+~${SERIES}1}"
 log "package $PKG, upstream $UPSTREAM, source version $SRCVER, series ${SERIES:-none}"
 

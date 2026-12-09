@@ -8,7 +8,7 @@
 #   PKGBUILD                -> Arch Linux        (depends/install script from the upstream Arch package, if given)
 #
 # Usage: make-obs-recipes.sh WORKDIR OUTDIR
-# Environment: LICENSE, GH_REPO; optional RPM=/path/upstream.rpm, ARCHPKG=/path/upstream.pkg.tar.zst
+# Environment: LICENSE, GH_REPO; DEB_ONLY=1 skips .spec/PKGBUILD; optional RPM=/path/upstream.rpm, ARCHPKG=/path/upstream.pkg.tar.zst
 # Needs: dpkg-deb, rpm (only with RPM), bsdtar + zstd (only with ARCHPKG), sha256sum
 
 set -euo pipefail
@@ -22,6 +22,10 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 ORIGNAME="$(basename "$ORIG")"
 cp "$ORIG" "$OUT/"
 cp "$WORKDIR/${PKG}_${SRCVER}.dsc" "$WORKDIR/${PKG}_${SRCVER}.debian.tar.xz" "$OUT/"
+
+if [ "${DEB_ONLY:-0}" = 1 ]; then
+  echo "==> OBS package (deb only) in $OUT:"; ls -la "$OUT"; exit 0
+fi
 
 # ---------------------------------------------------------------- description
 DESC="$(dpkg-deb -f "$DEB" Description)"

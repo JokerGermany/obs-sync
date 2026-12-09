@@ -18,3 +18,4 @@
 # tangency-labs/solidcraft     | MIT OR Apache-2.0 | -linux-x86_64\.deb$ | required
 SchildiChat/schildi-revenge  | GPL-3.0-only      | amd64\.deb$         | optional
 rustdesk/rustdesk            | AGPL-3.0-only     | x86_64\.deb$        | optional
+Open-Wine-Components/umu-launcher | GPL-3.0-only | _amd64_{variant}\.deb$ | optional | variants=Debian_13:debian-13,xUbuntu_24.04:ubuntu-noble,xUbuntu_26.04:ubuntu-resolute
